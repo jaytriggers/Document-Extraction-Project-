@@ -1,0 +1,45 @@
+model:
+  trained_dir: "./model/final_trained"
+  hub_model_id: null
+  base_model: "microsoft/layoutlmv3-base"
+
+paths:
+  train_images: "train_images"
+  inference_images: "inference_images"
+  from_label_studio: "from_label_studio.json"
+  to_label_studio: "to_label_studio.json"
+  dataset_dir: "dataset"
+  processed_dataset_dir: "processed_dataset"
+  paddle_ocr_json: "paddleocr_results.json"
+
+training:
+  output_dir: "layoutlmv3-finetuned-cord_100"
+  max_steps: 2500
+  train_batch_size: 5
+  eval_batch_size: 5
+  learning_rate: 1e-5
+  eval_strategy: "steps"
+  eval_steps: 250
+  load_best_model: true
+  metric_for_best_model: "accuracy"
+  push_to_hub: true
+  hub_model_id: "layoutlmv3-finetuned-cord_1000"
+  report_to: ["wandb", "tensorboard"]
+
+inference:
+  output_dir: "layoutlmv3-finetuned-cord"
+  do_train: false
+  do_predict: true
+  per_device_eval_batch_size: 5
+  dataloader_drop_last: false
+  report_to: "none"
+  logging_strategy: "no"
+
+dicts:
+  label_list_path: "label_list.json"
+  label2id_path: "label2id.json"
+  id2label_path: "id2label.json"
+
+
+random_seed: 42
+
